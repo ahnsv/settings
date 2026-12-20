@@ -51,6 +51,9 @@ return {
             "arduino-language-server",
             "-cli-config",
             vim.fn.expand("~/Library/Arduino15/arduino-cli.yaml"),
+            -- clangd 22+ sends symbol tags that crash arduino-language-server 0.7.7
+            "-clangd",
+            "/usr/bin/clangd",
           },
         },
       },
